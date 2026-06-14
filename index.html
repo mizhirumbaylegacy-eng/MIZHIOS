@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MizhiOS">
+<meta name="theme-color" content="#0e0a0a">
+<title>MizhiOS</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  /* MIZHI BRAND COLORS */
+  --red:     #C2232E;
+  --red2:    #EA3E11;
+  --gray:    #4F4E4D;
+  --gray2:   #2e2d2c;
+
+  /* LOGO GRADIENT COLORS */
+  --blue1:   #1851A2;
+  --blue2:   #650D57;
+  --orange1: #AE100F;
+  --orange2: #EA3E11;
+  --yellow1: #FFD912;
+  --yellow2: #FE5A11;
+
+  /* BRAND GRADIENT */
+  --grad: linear-gradient(135deg, #1851A2, #650D57, #EA3E11, #FFD912);
+  --grad2: linear-gradient(90deg, #1851A2, #650D57, #C2232E, #EA3E11, #FFD912);
+
+  /* UI */
+  --bg:      #0e0a0a;
+  --surface: #130e0e;
+  --card:    #1a1212;
+  --card-h:  #211515;
+  --border:  #2a1c1c;
+  --border2: #3a2020;
+  --text:    #f0e8e8;
+  --muted:   #7a6060;
+  --soft:    #b09090;
+  --tag:     #1f1414;
+}
+
+body{
+  font-family:'Montserrat',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  min-height:-webkit-fill-available;
+  display:flex;flex-direction:column;
+  overflow-x:hidden;
+}
+
+/* ── TOP BAR ── */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 16px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;position:sticky;top:0;z-index:50;
+}
+
+/* LOGO SVG inline — 3 geometric stripes */
+.logo-wrap{display:flex;align-items:center;gap:10px;}
+.logo-icon{width:28px;height:24px;flex-shrink:0;}
+.logo-text{display:flex;flex-direction:column;line-height:1;}
+.logo-mizhi{
+  font-size:13px;font-weight:900;letter-spacing:1px;
+  background:var(--grad2);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  text-transform:uppercase;
+}
+.logo-os{
+  font-size:9px;font-weight:700;letter-spacing:3px;
+  color:var(--gray);text-transform:uppercase;margin-top:1px;
+}
+
+.topbar-right{display:flex;align-items:center;gap:8px;}
+.date-badge{
+  font-size:9px;color:var(--muted);
+  background:var(--tag);border:1px solid var(--border);
+  padding:3px 9px;border-radius:20px;font-weight:600;
+  letter-spacing:.3px;
+}
+.edit-toggle{
+  font-size:9px;font-weight:700;letter-spacing:.5px;
+  color:var(--muted);background:var(--tag);
+  border:1px solid var(--border2);border-radius:20px;
+  padding:5px 11px;cursor:pointer;font-family:inherit;transition:all .15s;
+}
+.edit-toggle.active{
+  background:rgba(194,35,46,.15);
+  color:var(--red);border-color:rgba(194,35,46,.35);
+}
+.avatar{
+  width:30px;height:30px;
+  background:var(--grad);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:900;color:#fff;letter-spacing:.5px;
+}
+
+/* ── SEARCH ── */
+.search-wrap{
+  padding:10px 14px;
+  background:var(--surface);border-bottom:1px solid var(--border);
+}
+.search-input{
+  width:100%;background:var(--card);
+  border:1px solid var(--border2);border-radius:10px;
+  padding:9px 14px;color:var(--text);font-size:12px;
+  font-family:'Montserrat',sans-serif;outline:none;
+  transition:border-color .2s;
+}
+.search-input:focus{border-color:var(--red);}
+.search-input::placeholder{color:var(--muted);}
+
+/* ── MAIN ── */
+.main{flex:1;padding:14px 14px 100px;overflow-y:auto;}
+
+/* ── CATEGORY ── */
+.category{margin-bottom:22px;}
+.cat-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.cat-line{flex:1;height:1px;background:var(--border);}
+.cat-title{
+  font-size:9px;font-weight:800;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1.2px;white-space:nowrap;
+}
+.cat-count{
+  font-size:9px;color:var(--muted);background:var(--tag);
+  border:1px solid var(--border);padding:1px 7px;border-radius:20px;
+  font-weight:700;
+}
+
+/* ── GRID ── */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:9px;}
+
+/* ── TOOL CARD ── */
+.tool-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:13px;padding:16px 10px 13px;
+  display:flex;flex-direction:column;align-items:center;
+  gap:7px;cursor:pointer;text-decoration:none;color:inherit;
+  transition:all .17s;position:relative;overflow:hidden;
+}
+.tool-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2.5px;
+  border-radius:13px 13px 0 0;opacity:0;transition:opacity .17s;
+}
+.tool-card:hover,.tool-card:active{background:var(--card-h);transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.4);}
+.tool-card:hover::before,.tool-card:active::before{opacity:1;}
+
+.tool-emoji{font-size:25px;line-height:1;}
+.tool-name{font-size:10px;font-weight:800;text-align:center;line-height:1.2;letter-spacing:.3px;text-transform:uppercase;}
+.tool-desc{font-size:9px;color:var(--muted);text-align:center;line-height:1.3;font-weight:500;}
+.tool-url{font-size:8px;color:var(--border2);text-align:center;margin-top:1px;}
+.tool-card:hover .tool-url{color:var(--soft);}
+.open-icon{position:absolute;top:8px;right:8px;font-size:9px;color:var(--border2);}
+
+.edit-btn{
+  position:absolute;top:7px;left:7px;width:16px;height:16px;
+  border-radius:4px;background:var(--tag);border:none;
+  color:var(--muted);font-size:9px;cursor:pointer;
+  display:none;align-items:center;justify-content:center;z-index:2;
+}
+.edit-mode .tool-card .edit-btn{display:flex;}
+.edit-mode .tool-card{border-style:dashed;}
+
+/* COLOR ACCENTS */
+.c-red::before{background:linear-gradient(90deg,#C2232E,#EA3E11);}
+.c-red:hover{border-color:rgba(194,35,46,.35);}
+
+.c-orange::before{background:linear-gradient(90deg,#EA3E11,#FFD912);}
+.c-orange:hover{border-color:rgba(234,62,17,.35);}
+
+.c-blue::before{background:linear-gradient(90deg,#1851A2,#650D57);}
+.c-blue:hover{border-color:rgba(24,81,162,.35);}
+
+.c-purple::before{background:linear-gradient(90deg,#650D57,#C2232E);}
+.c-purple:hover{border-color:rgba(101,13,87,.35);}
+
+.c-gold::before{background:linear-gradient(90deg,#FFD912,#FE5A11);}
+.c-gold:hover{border-color:rgba(255,217,18,.35);}
+
+.c-brand::before{background:var(--grad2);}
+.c-brand:hover{border-color:rgba(194,35,46,.35);}
+
+/* ADD CARD */
+.add-card{
+  background:transparent;border:1.5px dashed var(--border2);
+  border-radius:13px;padding:16px 10px 13px;
+  display:flex;flex-direction:column;align-items:center;
+  gap:7px;cursor:pointer;transition:all .15s;
+}
+.add-card:hover,.add-card:active{
+  border-color:var(--red);
+  background:rgba(194,35,46,.05);
+}
+.add-icon{font-size:22px;color:var(--border2);transition:color .15s;}
+.add-label{font-size:9px;color:var(--muted);font-weight:700;letter-spacing:.5px;transition:color .15s;text-transform:uppercase;}
+.add-card:hover .add-icon,.add-card:hover .add-label{color:var(--red);}
+
+/* ── QUICK BAR ── */
+.quick-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  display:flex;gap:6px;padding:9px 12px 14px;
+  background:var(--surface);border-top:1px solid var(--border);
+  overflow-x:auto;z-index:40;-webkit-overflow-scrolling:touch;
+}
+.quick-bar::-webkit-scrollbar{display:none;}
+.quick-btn{
+  display:flex;align-items:center;gap:5px;
+  padding:7px 12px;border-radius:20px;
+  background:var(--tag);border:1px solid var(--border);
+  color:var(--soft);font-size:10px;font-weight:700;
+  cursor:pointer;text-decoration:none;white-space:nowrap;
+  transition:all .15s;font-family:'Montserrat',sans-serif;
+  flex-shrink:0;letter-spacing:.3px;
+}
+.quick-btn:hover,.quick-btn:active{
+  background:var(--red);border-color:var(--red);color:#fff;
+}
+.quick-btn span{font-size:12px;}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.8);
+  display:none;align-items:flex-end;justify-content:center;
+  z-index:200;backdrop-filter:blur(6px);
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:20px 20px 0 0;padding:20px 20px 36px;
+  width:100%;max-width:480px;
+}
+.modal-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 16px;}
+.modal h3{font-size:13px;font-weight:800;margin-bottom:14px;letter-spacing:.5px;text-transform:uppercase;}
+
+.field{margin-bottom:11px;}
+.field label{
+  font-size:9px;color:var(--muted);display:block;margin-bottom:4px;
+  font-weight:800;text-transform:uppercase;letter-spacing:.7px;
+}
+.field input,.field select{
+  width:100%;background:var(--card);
+  border:1px solid var(--border2);border-radius:9px;
+  padding:9px 12px;color:var(--text);font-size:12px;
+  font-family:'Montserrat',sans-serif;outline:none;appearance:none;
+}
+.field input:focus,.field select:focus{border-color:var(--red);}
+.field input::placeholder{color:var(--muted);}
+.field select option{background:var(--card);}
+
+.emoji-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.emoji-opt{
+  font-size:20px;cursor:pointer;padding:4px;border-radius:7px;
+  border:1.5px solid transparent;transition:all .1s;
+}
+.emoji-opt:hover,.emoji-opt.selected{
+  border-color:var(--red);background:rgba(194,35,46,.1);
+}
+
+.modal-actions{display:flex;gap:8px;margin-top:14px;}
+.btn-save{
+  flex:1;background:var(--red);color:#fff;border:none;
+  border-radius:10px;padding:11px;font-size:12px;font-weight:800;
+  cursor:pointer;font-family:'Montserrat',sans-serif;letter-spacing:.5px;
+}
+.btn-del{
+  padding:11px 14px;background:rgba(194,35,46,.12);color:var(--red);
+  border:1px solid rgba(194,35,46,.3);border-radius:10px;
+  font-size:11px;cursor:pointer;font-family:'Montserrat',sans-serif;font-weight:700;
+}
+.btn-cancel{
+  padding:11px 14px;background:var(--tag);color:var(--muted);
+  border:1px solid var(--border);border-radius:10px;
+  font-size:11px;cursor:pointer;font-family:'Montserrat',sans-serif;font-weight:700;
+}
+
+/* GRADIENT DIVIDER */
+.grad-line{height:2px;background:var(--grad2);border-radius:2px;margin:0 0 18px;}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="logo-wrap">
+    <!-- M logo — 3 geometric stripes inspired by brand -->
+    <svg class="logo-icon" viewBox="0 0 56 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1851A2"/>
+          <stop offset="100%" stop-color="#650D57"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#EA3E11"/>
+          <stop offset="100%" stop-color="#C2232E"/>
+        </linearGradient>
+        <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFD912"/>
+          <stop offset="100%" stop-color="#FE5A11"/>
+        </linearGradient>
+      </defs>
+      <!-- stripe 1 -->
+      <polygon points="0,48 8,0 18,0 10,48" fill="url(#g1)"/>
+      <!-- stripe 2 -->
+      <polygon points="18,48 26,0 38,0 30,48" fill="url(#g2)"/>
+      <!-- triangle 3 -->
+      <polygon points="36,48 44,16 56,48" fill="url(#g3)"/>
+    </svg>
+    <div class="logo-text">
+      <div class="logo-mizhi">MIZHIRUMBAY</div>
+      <div class="logo-os">OS</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="date-badge" id="live-date"></div>
+    <button class="edit-toggle" id="editToggle" onclick="toggleEditMode()">✏ EDITAR</button>
+    <div class="avatar">MZ</div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <input class="search-input" id="searchInput" placeholder="🔍  Buscar en MizhiOS..." type="search" oninput="filterTools()">
+</div>
+
+<!-- MAIN -->
+<div class="main" id="mainContent">
+
+  <div class="grad-line"></div>
+
+  <!-- COMUNICACIÓN -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-title">📬 Comunicación</div>
+      <div class="cat-count" id="count-comunicacion">4</div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tools-grid" id="grid-comunicacion">
+      <a class="tool-card c-red" href="https://mail.google.com" target="_blank" data-name="Gmail" data-desc="Email profesional" data-cat="comunicacion">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">📧</div>
+        <div class="tool-name">Gmail</div>
+        <div class="tool-desc">Email profesional</div>
+        <div class="tool-url">mail.google.com</div>
+      </a>
+      <a class="tool-card c-red" href="https://app.quo.com" target="_blank" data-name="Quo" data-desc="Mensajería clientes" data-cat="comunicacion">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">💬</div>
+        <div class="tool-name">Quo</div>
+        <div class="tool-desc">Mensajería clientes</div>
+        <div class="tool-url">app.quo.com</div>
+      </a>
+      <a class="tool-card c-red" href="https://web.whatsapp.com" target="_blank" data-name="WhatsApp" data-desc="Mensajes directos" data-cat="comunicacion">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">📱</div>
+        <div class="tool-name">WhatsApp</div>
+        <div class="tool-desc">Mensajes directos</div>
+        <div class="tool-url">web.whatsapp.com</div>
+      </a>
+      <a class="tool-card c-red" href="https://web.telegram.org" target="_blank" data-name="Telegram" data-desc="Mensajería segura" data-cat="comunicacion">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">✈️</div>
+        <div class="tool-name">Telegram</div>
+        <div class="tool-desc">Mensajería segura</div>
+        <div class="tool-url">web.telegram.org</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- REDES & MÉTRICAS -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-title">📊 Redes & Métricas</div>
+      <div class="cat-count" id="count-redes">2</div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tools-grid" id="grid-redes">
+      <a class="tool-card c-orange" href="https://app.metricool.com" target="_blank" data-name="Metricool" data-desc="Redes y reportes" data-cat="redes">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">📊</div>
+        <div class="tool-name">Metricool</div>
+        <div class="tool-desc">Redes y reportes</div>
+        <div class="tool-url">app.metricool.com</div>
+      </a>
+      <a class="tool-card c-orange" href="https://business.google.com" target="_blank" data-name="Google Profile" data-desc="Reseñas y perfil" data-cat="redes">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">⭐</div>
+        <div class="tool-name">Google Profile</div>
+        <div class="tool-desc">Reseñas y perfil</div>
+        <div class="tool-url">business.google.com</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- CLIENTES & CRM -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-title">🚀 Clientes & CRM</div>
+      <div class="cat-count" id="count-clientes">3</div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tools-grid" id="grid-clientes">
+      <a class="tool-card c-purple" href="https://app.gohighlevel.com" target="_blank" data-name="GoHighLevel" data-desc="CRM y automatización" data-cat="clientes">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">🚀</div>
+        <div class="tool-name">GoHighLevel</div>
+        <div class="tool-desc">CRM y automatización</div>
+        <div class="tool-url">app.gohighlevel.com</div>
+      </a>
+      <a class="tool-card c-purple" href="https://app.joist.com" target="_blank" data-name="Joist" data-desc="Cotizaciones" data-cat="clientes">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">📋</div>
+        <div class="tool-name">Joist</div>
+        <div class="tool-desc">Cotizaciones</div>
+        <div class="tool-url">app.joist.com</div>
+      </a>
+      <a class="tool-card c-purple" href="https://app.avocadata.com" target="_blank" data-name="AvocaData" data-desc="Analítica" data-cat="clientes">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">📈</div>
+        <div class="tool-name">AvocaData</div>
+        <div class="tool-desc">Analítica</div>
+        <div class="tool-url">app.avocadata.com</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- DISEÑO & LEGAL -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-title">🎨 Diseño & Legal</div>
+      <div class="cat-count" id="count-diseno">2</div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tools-grid" id="grid-diseno">
+      <a class="tool-card c-blue" href="https://www.canva.com" target="_blank" data-name="Canva" data-desc="Diseño visual" data-cat="diseno">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">🎨</div>
+        <div class="tool-name">Canva</div>
+        <div class="tool-desc">Diseño visual</div>
+        <div class="tool-url">canva.com</div>
+      </a>
+      <a class="tool-card c-blue" href="https://app.openclaw.com" target="_blank" data-name="OpenClaw" data-desc="Contratos y legal" data-cat="diseno">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">🔒</div>
+        <div class="tool-name">OpenClaw</div>
+        <div class="tool-desc">Contratos y legal</div>
+        <div class="tool-url">app.openclaw.com</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- REUNIONES -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-title">📹 Reuniones & Grabaciones</div>
+      <div class="cat-count" id="count-reuniones">2</div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tools-grid" id="grid-reuniones">
+      <a class="tool-card c-gold" href="https://zoom.us/meeting" target="_blank" data-name="Zoom" data-desc="Videollamadas" data-cat="reuniones">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">📹</div>
+        <div class="tool-name">Zoom</div>
+        <div class="tool-desc">Videollamadas</div>
+        <div class="tool-url">zoom.us</div>
+      </a>
+      <a class="tool-card c-gold" href="https://otter.ai/home" target="_blank" data-name="Otter.ai" data-desc="Transcripciones" data-cat="reuniones">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">🎙️</div>
+        <div class="tool-name">Otter.ai</div>
+        <div class="tool-desc">Transcripciones</div>
+        <div class="tool-url">otter.ai</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- WEB & HOSTING -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-title">🌐 Web & Hosting</div>
+      <div class="cat-count" id="count-web">2</div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tools-grid" id="grid-web">
+      <a class="tool-card c-orange" href="https://hpanel.hostinger.com" target="_blank" data-name="Hostinger" data-desc="Hosting y dominios" data-cat="web">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">🏠</div>
+        <div class="tool-name">Hostinger</div>
+        <div class="tool-desc">Hosting y dominios</div>
+        <div class="tool-url">hpanel.hostinger.com</div>
+      </a>
+      <a class="tool-card c-orange" href="#" target="_blank" data-name="Mi Website" data-desc="Mi sitio web" data-cat="web" id="website-card">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">🌐</div>
+        <div class="tool-name">Mi Website</div>
+        <div class="tool-desc">Mi sitio web</div>
+        <div class="tool-url" id="website-url-label">toca para agregar</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- IA -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-title">🤖 IA & Productividad</div>
+      <div class="cat-count" id="count-ia">2</div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tools-grid" id="grid-ia">
+      <a class="tool-card c-brand" href="https://chat.openai.com" target="_blank" data-name="ChatGPT" data-desc="Asistente IA" data-cat="ia">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">🤖</div>
+        <div class="tool-name">ChatGPT</div>
+        <div class="tool-desc">Asistente IA</div>
+        <div class="tool-url">chat.openai.com</div>
+      </a>
+      <a class="tool-card c-brand" href="https://claude.ai" target="_blank" data-name="Claude" data-desc="Tu IA principal" data-cat="ia">
+        <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+        <div class="open-icon">↗</div>
+        <div class="tool-emoji">✨</div>
+        <div class="tool-name">Claude</div>
+        <div class="tool-desc">Tu IA principal</div>
+        <div class="tool-url">claude.ai</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- MIS APPS -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-title">➕ Mis Apps</div>
+      <div class="cat-count" id="count-custom">0</div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tools-grid" id="grid-custom">
+      <div class="add-card" onclick="openAddNew()">
+        <div class="add-icon">＋</div>
+        <div class="add-label">Agregar app</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- QUICK BAR -->
+<div class="quick-bar">
+  <a class="quick-btn" href="https://mail.google.com/mail/u/0/#compose" target="_blank"><span>✏️</span> Email</a>
+  <a class="quick-btn" href="https://app.metricool.com/content" target="_blank"><span>📅</span> Post</a>
+  <a class="quick-btn" href="https://app.gohighlevel.com/contacts" target="_blank"><span>👤</span> Leads</a>
+  <a class="quick-btn" href="https://web.telegram.org" target="_blank"><span>✈️</span> Telegram</a>
+  <a class="quick-btn" href="https://web.whatsapp.com" target="_blank"><span>📱</span> WhatsApp</a>
+  <a class="quick-btn" href="https://zoom.us/start/videomeeting" target="_blank"><span>📹</span> Zoom</a>
+  <a class="quick-btn" href="https://www.canva.com/create" target="_blank"><span>🎨</span> Canva</a>
+  <a class="quick-btn" href="https://app.joist.com/estimate/new" target="_blank"><span>📋</span> Cotizar</a>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="handleOverlay(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h3 id="modal-title">➕ Agregar herramienta</h3>
+    <div class="field">
+      <label>Ícono</label>
+      <div class="emoji-row" id="emojiRow">
+        <span class="emoji-opt selected" onclick="selectEmoji(this)">🔗</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">📱</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">💼</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">📊</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">🛒</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">📣</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">💰</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">📝</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">🗓️</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">🎯</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">🤝</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">⚙️</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">🌍</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">📷</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">🎵</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">🔔</span>
+      </div>
+      <input type="text" id="customEmoji" placeholder="O escribe cualquier emoji..." style="margin-top:8px;" oninput="previewEmoji(this.value)">
+    </div>
+    <div class="field"><label>Nombre</label><input type="text" id="toolName" placeholder="ej: Slack, Notion..."></div>
+    <div class="field"><label>Descripción</label><input type="text" id="toolDesc" placeholder="ej: Gestión de proyectos"></div>
+    <div class="field"><label>URL</label><input type="url" id="toolUrl" placeholder="https://..."></div>
+    <div class="field">
+      <label>Categoría</label>
+      <select id="toolCat">
+        <option value="custom">➕ Mis Apps</option>
+        <option value="comunicacion">📬 Comunicación</option>
+        <option value="redes">📊 Redes & Métricas</option>
+        <option value="clientes">🚀 Clientes & CRM</option>
+        <option value="diseno">🎨 Diseño & Legal</option>
+        <option value="reuniones">📹 Reuniones</option>
+        <option value="web">🌐 Web & Hosting</option>
+        <option value="ia">🤖 IA</option>
+      </select>
+    </div>
+    <div class="modal-actions" id="modal-actions">
+      <button class="btn-save" onclick="saveTool()">GUARDAR</button>
+      <button class="btn-cancel" onclick="closeModal()">CANCELAR</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// DATE
+const d=new Date();
+const dias=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const meses=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+document.getElementById('live-date').textContent=`${dias[d.getDay()]} ${d.getDate()} ${meses[d.getMonth()]}`;
+
+// STATE
+let editMode=false,currentEditCard=null,selectedEmoji='🔗';
+let customTools=JSON.parse(localStorage.getItem('mizhiTools')||'[]');
+
+// EDIT MODE
+function toggleEditMode(){
+  editMode=!editMode;
+  document.getElementById('mainContent').classList.toggle('edit-mode',editMode);
+  const btn=document.getElementById('editToggle');
+  btn.textContent=editMode?'✅ LISTO':'✏ EDITAR';
+  btn.classList.toggle('active',editMode);
+}
+
+// OPEN EDIT
+function openEdit(e,btn){
+  e.preventDefault();e.stopPropagation();
+  const card=btn.closest('.tool-card');
+  currentEditCard=card;
+  document.getElementById('modal-title').textContent='✏️ EDITAR HERRAMIENTA';
+  document.getElementById('toolName').value=card.dataset.name||'';
+  document.getElementById('toolDesc').value=card.dataset.desc||'';
+  document.getElementById('toolUrl').value=card.href||'';
+  document.getElementById('toolCat').value=card.dataset.cat||'custom';
+  const emoji=card.querySelector('.tool-emoji').textContent;
+  selectedEmoji=emoji;
+  document.querySelectorAll('.emoji-opt').forEach(o=>o.classList.toggle('selected',o.textContent===emoji));
+  document.getElementById('customEmoji').value='';
+  document.getElementById('modal-actions').innerHTML=`
+    <button class="btn-save" onclick="saveTool()">GUARDAR</button>
+    <button class="btn-del" onclick="deleteTool()">ELIMINAR</button>
+    <button class="btn-cancel" onclick="closeModal()">CANCELAR</button>`;
+  document.getElementById('modal').classList.add('open');
+}
+
+// OPEN ADD
+function openAddNew(){
+  currentEditCard=null;
+  document.getElementById('modal-title').textContent='➕ AGREGAR HERRAMIENTA';
+  ['toolName','toolDesc','toolUrl','customEmoji'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('toolCat').value='custom';
+  selectedEmoji='🔗';
+  document.querySelectorAll('.emoji-opt').forEach(o=>o.classList.remove('selected'));
+  document.querySelector('.emoji-opt').classList.add('selected');
+  document.getElementById('modal-actions').innerHTML=`
+    <button class="btn-save" onclick="saveTool()">AGREGAR</button>
+    <button class="btn-cancel" onclick="closeModal()">CANCELAR</button>`;
+  document.getElementById('modal').classList.add('open');
+}
+
+// EMOJI
+function selectEmoji(el){
+  document.querySelectorAll('.emoji-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');selectedEmoji=el.textContent;
+  document.getElementById('customEmoji').value='';
+}
+function previewEmoji(v){if(v.trim()){selectedEmoji=v.trim();document.querySelectorAll('.emoji-opt').forEach(o=>o.classList.remove('selected'));}}
+
+// SAVE
+function saveTool(){
+  const name=document.getElementById('toolName').value.trim();
+  const desc=document.getElementById('toolDesc').value.trim();
+  let url=document.getElementById('toolUrl').value.trim();
+  const cat=document.getElementById('toolCat').value;
+  const emoji=document.getElementById('customEmoji').value.trim()||selectedEmoji||'🔗';
+  if(!name||!url){alert('Nombre y URL son necesarios');return;}
+  if(!url.startsWith('http'))url='https://'+url;
+  if(currentEditCard){
+    currentEditCard.href=url;
+    currentEditCard.dataset.name=name;
+    currentEditCard.dataset.desc=desc;
+    currentEditCard.querySelector('.tool-name').textContent=name;
+    currentEditCard.querySelector('.tool-desc').textContent=desc;
+    currentEditCard.querySelector('.tool-emoji').textContent=emoji;
+    currentEditCard.querySelector('.tool-url').textContent=url.replace(/https?:\/\//,'');
+    saveCustomTools();
+  } else {
+    addCardToGrid(cat,{name,desc,url,emoji,cat});
+    customTools.push({name,desc,url,emoji,cat});
+    localStorage.setItem('mizhiTools',JSON.stringify(customTools));
+    updateCount(cat);
+  }
+  updateCount('custom');closeModal();
+}
+
+function addCardToGrid(cat,tool){
+  const grid=document.getElementById('grid-'+cat)||document.getElementById('grid-custom');
+  const addBtn=grid.querySelector('.add-card');
+  const card=document.createElement('a');
+  card.className='tool-card c-red';
+  card.href=tool.url;card.target='_blank';
+  card.dataset.name=tool.name;card.dataset.desc=tool.desc||'';card.dataset.cat=tool.cat;
+  card.innerHTML=`
+    <button class="edit-btn" onclick="openEdit(event,this)">✏</button>
+    <div class="open-icon">↗</div>
+    <div class="tool-emoji">${tool.emoji}</div>
+    <div class="tool-name">${tool.name}</div>
+    <div class="tool-desc">${tool.desc||''}</div>
+    <div class="tool-url">${tool.url.replace(/https?:\/\//,'')}</div>`;
+  if(addBtn)grid.insertBefore(card,addBtn);else grid.appendChild(card);
+}
+
+function deleteTool(){
+  if(!currentEditCard)return;
+  const cat=currentEditCard.dataset.cat;
+  currentEditCard.remove();
+  saveCustomTools();
+  updateCount(cat);updateCount('custom');closeModal();
+}
+
+function saveCustomTools(){
+  const all=[];
+  document.querySelectorAll('#grid-custom .tool-card').forEach(c=>{
+    all.push({name:c.dataset.name,desc:c.dataset.desc,url:c.href,emoji:c.querySelector('.tool-emoji').textContent,cat:c.dataset.cat});
+  });
+  customTools=all;localStorage.setItem('mizhiTools',JSON.stringify(customTools));
+}
+
+function updateCount(cat){
+  const grid=document.getElementById('grid-'+cat);
+  const el=document.getElementById('count-'+cat);
+  if(grid&&el)el.textContent=[...grid.querySelectorAll('.tool-card')].length;
+}
+
+function closeModal(){document.getElementById('modal').classList.remove('open');currentEditCard=null;}
+function handleOverlay(e){if(e.target===document.getElementById('modal'))closeModal();}
+
+// SEARCH
+function filterTools(){
+  const q=document.getElementById('searchInput').value.toLowerCase().trim();
+  document.querySelectorAll('.tool-card').forEach(c=>{
+    c.style.display=(!q||(c.dataset.name||'').toLowerCase().includes(q)||(c.dataset.desc||'').toLowerCase().includes(q))?'':'none';
+  });
+  document.querySelectorAll('.category').forEach(cat=>{
+    cat.style.display=[...cat.querySelectorAll('.tool-card')].some(c=>c.style.display!=='none')?'':'none';
+  });
+}
+
+// LOAD SAVED
+customTools.forEach(t=>{addCardToGrid(t.cat||'custom',t);updateCount(t.cat||'custom');});
+updateCount('custom');
+
+// WEBSITE
+const sw=localStorage.getItem('website_url');
+if(sw){
+  const wc=document.getElementById('website-card');
+  wc.href=sw;
+  document.getElementById('website-url-label').textContent=sw.replace(/https?:\/\//,'');
+}
+</script>
+</body>
+</html>
